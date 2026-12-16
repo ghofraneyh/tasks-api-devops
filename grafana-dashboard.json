@@ -1,0 +1,13 @@
+{
+  "title": "Tasks API",
+  "time": {"from": "now-15m", "to": "now"},
+  "refresh": "5s",
+  "panels": [
+    {"id": 1, "type": "timeseries", "title": "Requêtes par seconde",
+     "gridPos": {"x": 0, "y": 0, "w": 12, "h": 9},
+     "targets": [{"refId": "A", "expr": "sum(rate(http_requests_total[1m])) by (endpoint)"}]},
+    {"id": 2, "type": "timeseries", "title": "Latence moyenne (s)",
+     "gridPos": {"x": 12, "y": 0, "w": 12, "h": 9},
+     "targets": [{"refId": "A", "expr": "sum(rate(http_request_duration_seconds_sum[1m])) by (endpoint) / sum(rate(http_request_duration_seconds_count[1m])) by (endpoint)"}]}
+  ]
+}
