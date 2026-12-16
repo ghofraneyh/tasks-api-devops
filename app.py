@@ -36,13 +36,13 @@ counter = {"next_id": 1}
 
 @app.before_request
 def start_request():
-    g.start = time.time()
+    g.start = time.perf_counter()
     g.span = tracer.start_span(f"{request.method} {request.path}")
 
 
 @app.after_request
 def end_request(resp):
-    duration = time.time() - g.start
+    duration = time.perf_counter() - g.start
     endpoint = request.url_rule.rule if request.url_rule else "unknown"
     trace_id = format(g.span.get_span_context().trace_id, "032x")
     REQUESTS.labels(request.method, endpoint, resp.status_code).inc()
